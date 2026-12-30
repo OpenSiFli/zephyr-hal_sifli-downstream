@@ -84,12 +84,16 @@ for chip in $CHIPS; do
 	fi
 	rm -f "ll/$chip/ll_gpio_ex.h"
 
+	# Keep the standard LCPU patch for SF32LB57x only.
+	if [ "$chip" != sf32lb57x ]; then
+		rm -f "cmsis/$chip/lcpu_patch.c"
+	fi
+
 	# Exclude binary blobs, test helpers and SDK-specific build files.
 	rm -rf \
 		"cmsis/$chip/ad9364.h" \
 		"cmsis/$chip/ble_rf_fulcal_ad9364.c" \
 		"cmsis/$chip/SConscript" \
-		"cmsis/$chip/lcpu_patch.c" \
 		"cmsis/$chip/lcpu_patch_rev_b.c" \
 		"cmsis/$chip/spi_tst_drv.c" \
 		"cmsis/$chip/spi_tst_drv.h" \
